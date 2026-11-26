@@ -1,0 +1,17 @@
+{
+  "name": "paw-haven-tests",
+  "private": true,
+  "type": "module",
+  "description": "Headless server test, road and traffic audits, browser runs (milestones, real input, screenshots, frame rates), covers and the setup page",
+  "scripts": {
+    "server": "node server.test.mjs",
+    "roads": "node audit-roads.mjs",
+    "traffic": "node traffic-audit.mjs",
+    "covers": "node covers.mjs",
+    "setup-page": "node setup-page.mjs"
+  },
+  "dependencies": {
+    "@colyseus/sdk": "^0.18.4",
+    "puppeteer-core": "^24.0.0"
+  }
+}
