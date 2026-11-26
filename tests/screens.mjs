@@ -3,7 +3,7 @@
 // Basil's talks, the certificate), the drive's bar at the top, the waiting room's bar, the bed's buttons, a care action's bar, the run's clock. The script checks the HUD's boxes against each other and the screen's edges, that
 // the top-left corner stays free for Boxity's overlay, and that no panel or card is cut off.
 //   node tests/screens.mjs [size,size]        OUT_DIR: where the screenshots go
-import { startServer, startVite, stopAll, launch, open, shot, sleep, qa, TEST_PORT, OUT } from './lib.mjs';
+import { startServer, startVite, stopAll, launch, open, shot, sleep, qa, waitFor, TEST_PORT, OUT } from './lib.mjs';
 
 await startServer(TEST_PORT, { QA: '1' });
 await startVite();
@@ -99,12 +99,15 @@ try {
         note(Z.name, 'placing a bed', [...(await clashes(page)), (await qa(page, () => window.__qa.state().bed)) ? '' : 'the ghost did not come up']);
         await shot(page, 'scr-' + Z.name + '-bed');
         await qa(page, () => window.__qa.bedPlace()); await sleep(500);
+        await qa(page, () => window.__qa.close()); await sleep(300); // the naming card comes up once the bed is down
         // a care action's bar
-        await qa(page, () => { const q = window.__qa; q.goto('homeBowl', 2.6); q.think(); });
-        await sleep(500);
-        await qa(page, () => { const q = window.__qa; q.think(); q.use(); });
+        await qa(page, () => window.__qa.goto('homeBowl', 2.6));
+        // the Feed button comes up a moment after you arrive: press it once it's there, as a player would
+        const atBowl = await waitFor(page, () => { const s = window.__qa.state(); return s.promptKind === 'care' && s.prompt; }, 5);
+        await qa(page, () => window.__qa.use());
         await sleep(900);
-        note(Z.name, 'feeding (the bar)', [...(await clashes(page)), (await qa(page, () => window.__qa.state().act)) === 'feed' ? '' : 'not feeding']);
+        const fed = await qa(page, () => window.__qa.state().act);
+        note(Z.name, 'feeding (the bar)', [...(await clashes(page)), fed === 'feed' ? '' : 'not feeding (button "' + (atBowl || '') + '")']);
         await shot(page, 'scr-' + Z.name + '-care');
         await sleep(2600);
         // riding, the run's clock

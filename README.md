@@ -348,14 +348,14 @@ servers on its own ports (3254 and up). Results of 26 November 2026:
 | `perf.mjs` | Frame rates (above) | as in the table |
 | `sdk-check.mjs`, `sdk-stub.mjs` | The real Bloxity SDK from sdk.bloxity.io on a standalone local page (init ran, `environment()`, `onUserChanged`, the game socket goes to its own server and never to `<id>.host.bloxity.io`); the stand-in SDK the other runs use | browser run |
 | `look-world.mjs`, `look-pets.mjs`, `look-audio.mjs` | The dev pages: every block by day and night, the insides, the Center's lot and the country road, with the draw calls of each view; every animal at every stage, what they wear, ridden, each thing they do, the props; both songs rendered into loops (peak, loudness, no clipping), every sound made, the mixer | browser runs |
-| `live.mjs [url]` | The live game as a player gets it: the page from the play URL, straight into the game through the matchmaker, the guide line on screen, W walks, a reload comes back in, the game socket goes to `play.bloxity.io` and never to `paw-haven.host.bloxity.io`, no test hooks in the build | for after the first deploy |
+| `live.mjs [url]` | The live game as a player gets it: the page from the play URL, straight into the game through the matchmaker, the guide line on screen, W walks, a reload comes back in, the game socket goes to `play.bloxity.io` and never to `paw-haven.host.bloxity.io`, no test hooks in the build | all pass on the first deploy (loaded in 7.2 s), no console errors |
 | `covers.mjs`, `setup-page.mjs` | The two covers (the Rescue Center at golden hour, the van at its bay, six players with pets of every kind, a ridden Unicorn and a Sky Dragon overhead) and `bloxity-setup.html` | written |
 | `probe.mjs` | A quick look at a running server: the whole adoption journey, step by step | debugging helper |
 
 ## Deploying
 
-**Not deployed yet.** When it is: the repo is `LEGiON-Platforms/paw-haven`, and every push to `main` deploys the production channel to
-https://paw-haven.play.bloxity.io. The server image is `ghcr.io/<repo owner>/paw-haven-server`: that package has to be made public once
+**Live at https://paw-haven.play.bloxity.io** (first deployed 26 November 2026). The repo is `asivixlp44-cmyk/paw-haven`, and every push to `main` deploys the production channel to
+https://paw-haven.play.bloxity.io. The server image is `ghcr.io/asivixlp44-cmyk/paw-haven-server`: that package has to be made public once
 (after the first run builds it) or Legion cannot pull it.
 
 `.github/workflows/deploy.yml`: `main` deploys the production channel, `dev` the playtest (dev) channel; every push goes to prod, and to
